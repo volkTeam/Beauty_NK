@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BeautyNK — Студія краси</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050505;
+      --card: #111111;
+      --border: #222222;
+      --text: #f5f5f5;
+      --muted: #9e9e9e;
+      --accent: #d4af37;
+      --accent-soft: rgba(212, 175, 55, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5, 5, 5, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-btn {
+      padding: 8px 18px;
+      background: var(--accent);
+      color: #000;
+      font-weight: 600;
+      font-size: 0.85rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .nav-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 560px;
+      margin: 0 auto 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      padding: 14px 28px;
+      background: var(--accent);
+      color: #000;
+      font-weight: 600;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+
+    .btn-secondary {
+      padding: 14px 28px;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 500;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+
+    .btn-primary:hover, .btn-secondary:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .card-icon {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .price-list {
+      list-style: none;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .price-list li {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      padding: 6px 0;
+      color: #dcdcdc;
+    }
+
+    .price-list li span:last-child {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Contacts */
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 24px;
+      text-align: center;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .social-btn {
+      padding: 12px 22px;
+      border-radius: 12px;
+      background: #1a1a1a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .social-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .info-line {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 20px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">Beauty<span>NK</span></a>
+      <a href="#booking" class="nav-btn">Записатися</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge">Ваша ідеальна краса</div>
+        <h1>Догляд за собою в <span>BeautyNK</span></h1>
+        <p>Ламінування та нарощення вій, манікюр, педикюр і воскова депіляція всіх частин тіла. Стерильно, акуратно та з турботою про ваш комфорт.</p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn-primary">Записатися онлайн</a>
+          <a href="#services" class="btn-secondary">Дивитися послуги</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <h2 class="section-title">Наші послуги</h2>
+        <p class="section-sub">Оберіть процедуру та уточніть вільні віконця</p>
+
+        <div class="grid">
+          <!-- Війки -->
+          <div class="card">
+            <span class="card-icon">✨</span>
+            <h3>Ламінування й нарощення</h3>
+            <p>Виразний погляд без щоденної туші: натуральний вигин або ефектний об’єм.</p>
+            <ul class="price-list">
+              <li><span>Ламінування вій</span><span>від €__</span></li>
+              <li><span>Ламінування + фарбування</span><span>від €__</span></li>
+              <li><span>Нарощення класика / 2D</span><span>від €__</span></li>
+              <li><span>Об’єм 3D / ефекти</span><span>від €__</span></li>
+            </ul>
+          </div>
+
+          <!-- Манікюр -->
+          <div class="card">
+            <span class="card-icon">💅</span>
+            <h3>Манікюр</h3>
+            <p>Ідеальна форма, чиста кутикула, укріплення та стійке покриття гель-лаком.</p>
+            <ul class="price-list">
+              <li><span>Гігієнічний манікюр</span><span>від €__</span></li>
+              <li><span>Манікюр + покриття гель-лак</span><span>від €__</span></li>
+              <li><span>Укріплення / дизайн</span><span>від €__</span></li>
+              <li><span>Зняття покриття</span><span>від €__</span></li>
+            </ul>
+          </div>
+
+          <!-- Педикюр -->
+          <div class="card">
+            <span class="card-icon">🦶</span>
+            <h3>Педикюр</h3>
+            <p>Ніжна шкіра стоп та охайні нігті з довготривалим покриттям.</p>
+            <ul class="price-list">
+              <li><span>Гігієнічний педикюр</span><span>від €__</span></li>
+              <li><span>Педикюр + покриття</span><span>від €__</span></li>
+              <li><span>Обробка пальчиків + гель-лак</span><span>від €__</span></li>
+            </ul>
+          </div>
+
+          <!-- Депіляція -->
+          <div class="card">
+            <span class="card-icon">🌸</span>
+            <h3>Воскова депіляція</h3>
+            <p>Гладкість надовго — дбайлива депіляція всіх частин тіла якісним воском.</p>
+            <ul class="price-list">
+              <li><span>Обличчя / пахви</span><span>від €__</span></li>
+              <li><span>Руки (повністю / до ліктя)</span><span>від €__</span></li>
+              <li><span>Ноги (повністю / гомілки)</span><span>від €__</span></li>
+              <li><span>Бікіні (класика / глибоке)</span><span>від €__</span></li>
+              <li><span>Спина / живіт / інші зони</span><span>від €__</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking">
+      <div class="container">
+        <div class="contact-box">
+          <h2 class="section-title">Запис та контакти</h2>
+          <p class="section-sub" style="margin-bottom: 0;">Пишіть у зручний месенджер — підберемо найкращий час</p>
+
+          <div class="contact-links">
+            <a href="https://t.me/твій_нік" target="_blank" class="social-btn">Telegram</a>
+            <a href="https://instagram.com/твій_нік" target="_blank" class="social-btn">Instagram</a>
+            <a href="https://wa.me/490000000000" target="_blank" class="social-btn">WhatsApp</a>
+          </div>
+
+          <p class="info-line">📍 Місто / Адреса студії &nbsp;•&nbsp; 🕒 Щодня: 10:00 – 20:00</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 BeautyNK. Усі права захищено.
+    </div>
+  </footer>
+
+</body>
+</html>
